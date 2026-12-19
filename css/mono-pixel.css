@@ -1,0 +1,265 @@
+/*
+ * MANNEQUIN — monochrome + pixel typography refinement
+ * Overlay ONLY for the viewer (index.html). No JS, content or media changes.
+ * The UI uses exactly black and white; photographs/GIFs keep their original color.
+ * Japanese DotGothic16 is loaded over the network when available. The file://
+ * viewer still works offline with a local gothic/monospace fallback.
+ * Remove this stylesheet link to return to the previous Decker UI trial.
+ */
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+:root {
+  --dk-desktop: #000;
+  --dk-window: #fff;
+  --dk-paper: #fff;
+  --dk-ink: #000;
+  --dk-soft-ink: #000;
+  --dk-rule: #000;
+  --dk-border: #000;
+  --dk-font: 'DotGothic16', 'MS Gothic', 'ＭＳ ゴシック', 'Osaka', 'Noto Sans Mono CJK JP', monospace;
+}
+
+html, body {
+  background: #8a8a8a;
+  color: #000;
+  font-family: var(--dk-font);
+}
+body {
+  background-color: #8a8a8a;
+  background-image:
+    radial-gradient(circle, rgba(0,0,0,0.9) 0 1px, transparent 1.2px),
+    radial-gradient(circle, rgba(0,0,0,0.72) 0 1px, transparent 1.2px);
+  background-position: 0 0, 4px 4px;
+  background-size: 8px 8px;
+}
+
+/* A white card set into an entirely black desktop. */
+#player {
+  width: min(1200px, calc(100vw - 80px));
+  height: min(790px, calc(100dvh - 64px));
+}
+.app {
+  color: #000;
+  background: #fff;
+  border: 2px solid #fff;
+  box-shadow: none;
+}
+.app::before {
+  content: 'MANNEQUIN';
+  flex-basis: 39px;
+  height: 39px;
+  color: #000;
+  background: #fff;
+  background-image: none;
+  border-bottom: 2px solid #000;
+  text-shadow: none;
+  font: 400 13px/1 var(--dk-font);
+  letter-spacing: .15em;
+}
+.stage, .screen, .center, .result { background: #fff; color: #000; }
+.stage {
+  scrollbar-width: thin;
+  scrollbar-color: #000 #fff;
+}
+.copy {
+  scrollbar-width: thin;
+  scrollbar-color: #000 #fff;
+}
+.stage::-webkit-scrollbar, .copy::-webkit-scrollbar { width: 8px; }
+.stage::-webkit-scrollbar-track, .copy::-webkit-scrollbar-track { background: #fff; }
+.stage::-webkit-scrollbar-thumb, .copy::-webkit-scrollbar-thumb { background: #000; border: 2px solid #fff; }
+
+/* The photos and GIFs remain color and untouched. */
+.media {
+  background: #000;
+  border: 2px solid #000;
+  outline: none;
+  box-shadow: none;
+  aspect-ratio: 4 / 3;
+}
+.media img {
+  filter: none;
+  image-rendering: auto;
+}
+.media .missing {
+  color: #fff;
+  background: #000;
+  font: 400 12px/1.6 var(--dk-font);
+}
+.day {
+  color: #000;
+  font: 400 13px/1.65 var(--dk-font);
+  letter-spacing: .10em;
+  margin-bottom: 17px;
+}
+.body {
+  color: #000;
+  font: 400 clamp(15px, 1.5vw, 18px)/1.85 var(--dk-font);
+  letter-spacing: .015em;
+}
+.choices { border: 0; gap: 8px; margin-top: 22px; }
+.choice {
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow: none;
+  font: 400 13px/1.6 var(--dk-font);
+  letter-spacing: 0;
+  padding: 11px 13px;
+  transition: none;
+}
+.choice .n {
+  color: #000;
+  font: 400 13px/1.6 var(--dk-font);
+  width: 20px;
+  flex-basis: 20px;
+}
+.choice:hover, .choice:focus-visible {
+  color: #fff;
+  background: #000;
+  border-color: #000;
+}
+.choice:hover .n, .choice:focus-visible .n { color: #fff; }
+.choice.selected, .choice.selected:hover, .choice.selected:focus-visible {
+  color: #fff;
+  background: #000;
+  border-color: #000;
+  box-shadow: none;
+}
+.choice.selected .n { color: #fff; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+/* Back and Next: identical geometry on desktop AND mobile. */
+.nav {
+  flex: 0 0 62px;
+  height: 62px;
+  padding: 0 25px;
+  border-top: 2px solid #000;
+  background: #fff;
+  align-items: center;
+}
+.nav button,
+.nav .back,
+.nav .next {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  width: 110px;
+  min-width: 110px;
+  max-width: 110px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 8px;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow: none;
+  font: 400 13px/1 var(--dk-font);
+  letter-spacing: .025em;
+}
+.nav .next { justify-self: end; }
+.nav button:hover:not(:disabled) { color: #fff; background: #000; }
+.nav button:disabled {
+  opacity: 1;
+  border-style: dashed;
+  color: #000;
+  background: #fff;
+  cursor: default;
+}
+.nav .counter {
+  color: #000;
+  font: 400 12px/1 var(--dk-font);
+  letter-spacing: .08em;
+}
+
+.center .eyebrow, .center p,
+.result-kicker, .result p, .result-note, .scoreline,
+.options label { color: #000; }
+.center .eyebrow {
+  font: 400 12px/1.7 var(--dk-font);
+  letter-spacing: .12em;
+}
+.center h1 {
+  color: #000;
+  font: 400 clamp(30px, 5vw, 54px)/1.5 var(--dk-font);
+  letter-spacing: .10em;
+}
+.center p { font: 400 15px/1.8 var(--dk-font); }
+.start-actions button {
+  color: #000;
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow: none;
+  font: 400 15px/1.5 var(--dk-font);
+}
+.start-actions button:hover { color: #fff; background: #000; }
+.options label { font: 400 12px/1.6 var(--dk-font); }
+.options input[type=range] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 2px;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+.options input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 0;
+  cursor: pointer;
+}
+.options input[type=range]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 0;
+  cursor: pointer;
+}
+.options select { color: #000; background: #fff; border: 1px solid #000; }
+
+.result { max-width: 650px; }
+.result-kicker {
+  font: 400 13px/1.8 var(--dk-font);
+  letter-spacing: .04em;
+}
+.result h1 {
+  color: #000;
+  font: 400 clamp(24px, 3vw, 34px)/1.5 var(--dk-font);
+}
+.result p { color: #000; font: 400 15px/1.9 var(--dk-font); }
+.result-note { border-top: 1px solid #000; }
+.scoreline { font: 400 12px/1.8 var(--dk-font); }
+
+@media (max-width: 980px) {
+  #player { width: calc(100vw - 36px); height: calc(100dvh - 30px); }
+  .nav { padding: 0 22px; }
+}
+@media (max-width: 560px) {
+  #player { width: 100vw; height: 100dvh; }
+  .app { border: 0; }
+  .app::before { flex-basis: 34px; height: 34px; }
+  .body { font-size: 16px; }
+  .nav { flex-basis: 58px; height: 58px; padding: 0 14px; }
+  .nav button,
+  .nav .back,
+  .nav .next {
+    width: 88px;
+    min-width: 88px;
+    max-width: 88px;
+    height: 36px;
+    min-height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen { transition: none; }
+}

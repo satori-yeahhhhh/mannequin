@@ -1,0 +1,23 @@
+.epilogue-title{font-size:clamp(17px,2vw,23px);letter-spacing:.05em;margin-bottom:18px;line-height:1.4}
+
+/* Only intentionally image-free epilogue pages, including the editor preview. */
+.story.epilogue-text-only,
+.preview-player .story.epilogue-text-only {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  height: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-items: center;
+}
+.story.epilogue-text-only .copy {
+  width: min(100%, 650px);
+  max-width: 650px;
+  max-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 6px;
+}
